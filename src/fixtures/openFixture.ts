@@ -22,20 +22,24 @@ export const openFixture = base.extend<OpenFixture>({
         const searchPage = new SearchPage(page);
         await use(searchPage);
     },
-     alicePage: async ({ page }, use) => {
+    alicePage: async ({ page }, use) => {
         const alicePage = new AlicePage(page);
+        const url = 'https://alice.yandex.ru/'; 
+        await base.step(`Заходим на страницу ${url}`, async () => {
+            await page.goto(url);
+        });
         await use(alicePage);
     },
 
-    newPage: async ({ context, page }, use) => {
-      const openNewWindowAndGetPage = async (clickSelector: string): Promise<import('playwright').Page> => {
-        const [newPage] = await Promise.all([
-          context.waitForEvent('page'), 
-          page.click(clickSelector),    
-        ]);
-        await newPage.waitForLoadState();
-        await use(openNewWindowAndGetPage);
-        return newPage;
-      };
-    }
+    // newPage: async ({ context, page }, use) => {
+    //   const openNewWindowAndGetPage = async (clickSelector: string): Promise<import('playwright').Page> => {
+    //     const [newPage] = await Promise.all([
+    //       context.waitForEvent('page'), 
+    //       page.click(clickSelector),    
+    //     ]);
+    //     await newPage.waitForLoadState();
+    //     await use(openNewWindowAndGetPage);
+    //     return newPage;
+    //   };
+    // }
       });
