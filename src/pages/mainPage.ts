@@ -1,6 +1,5 @@
 import { Locator, Page } from '@playwright/test';
 
-
 export class MainPage {
     constructor(page: Page) {
         this.page = page;
@@ -10,9 +9,6 @@ export class MainPage {
         this.spanLocatorIncludeASD = page.locator('span:has-text("asd")');
         this.inputLocatorIncludeASD = page.locator('input[value="asd"]'); 
         this.btnSubmit = page.locator('button[type="submit"]'); 
-
-        // Alice AL
-
         this.aliceAl = page.locator('[data-statlog="2reasoning.list.alice_tile"]');
     }
 
@@ -29,7 +25,5 @@ export class MainPage {
     readonly spanLocatorIncludeASD: Locator;
     readonly inputLocatorIncludeASD: Locator;
     readonly btnSubmit: Locator;
-
-    // Alice AL
     readonly aliceAl: Locator;
 }

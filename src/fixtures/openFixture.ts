@@ -30,16 +30,4 @@ export const openFixture = base.extend<OpenFixture>({
         });
         await use(alicePage);
     },
-
-    // newPage: async ({ context, page }, use) => {
-    //   const openNewWindowAndGetPage = async (clickSelector: string): Promise<import('playwright').Page> => {
-    //     const [newPage] = await Promise.all([
-    //       context.waitForEvent('page'), 
-    //       page.click(clickSelector),    
-    //     ]);
-    //     await newPage.waitForLoadState();
-    //     await use(openNewWindowAndGetPage);
-    //     return newPage;
-    //   };
-    // }
-      });
+ });

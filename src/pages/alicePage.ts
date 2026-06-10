@@ -1,6 +1,5 @@
 import { expect, Locator, Page } from '@playwright/test';
 
-
 export class AlicePage {
     constructor(page: Page) {
         this.page = page;
@@ -16,15 +15,7 @@ export class AlicePage {
         this.buttonAliceSays = page.locator('.ImageDoodle-Title:has-text("Яндекс Дропс с Алисой Al")');
     }
 
-
-  public async checkCenterContent(): Promise<void> {
-    //check text content ---
-    await expect(this.buttonAliceSays).toBeVisible();
-     await expect(this.buttonAliceSays).toBeVisible();
-     await expect(this.buttonAliceSays).toHaveText("Алиса, расскажи");
- }
-
-public async checkSideBar(): Promise<void> {
+ public async checkSideBarVisibleAndText(): Promise<void> {
      await expect(this.sideBarBtn).toBeVisible();
      await expect(this.newChat).toBeVisible();
      await expect(this.newChat).toHaveText('Новый чат');
@@ -36,12 +27,15 @@ public async checkSideBar(): Promise<void> {
      await expect(this.buttonSettings).toHaveText("Настройки");
  }
 
-//      public async checkSideBar(queryAlice:string): Promise<void> {
-//      await expect
-//      await expect(this.buttonSay).toHaveValue(queryAlice);
-//      await expect(this.page).toHaveTitle(new RegExp(queryAlice));
-//  }
+ public async checkSideBarClickableAndHaveUrl(): Promise<void> {
+     await (this.sideBarBtn).click();
+     await expect(this.page).toHaveURL(new RegExp(/passport/)); 
+     await (this.page).goBack();
+     await (this.newChat).click();
+     await expect(this.page).toHaveURL(new RegExp(/passport/));
 
+ }
+ 
     readonly page: Page;
     readonly sideBar: Locator;
     readonly buttonSay: Locator;

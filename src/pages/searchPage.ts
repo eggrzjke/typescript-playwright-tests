@@ -1,6 +1,5 @@
 import { Locator, Page } from '@playwright/test';
 
-
 export class SearchPage {
     constructor(page: Page) {
         this.page = page;
