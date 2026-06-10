@@ -25,7 +25,8 @@ export default defineConfig({
   //reporter: 'html',
   reporter: [
     ['line'], 
-    ['allure-playwright', { resultsDir: 'allure-results' }]
+    ['allure-playwright', { resultsDir: 'allure-results' }],
+    ['html']
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   // use: {
